@@ -76,12 +76,11 @@ jobs:
           mkdir -p artifacts
           java -jar bundletool.jar build-apks \
             --bundle=app/build/outputs/bundle/release/app-release.aab \
-            --output="artifacts/InfinityPlus-${{ inputs.version }}.apks" \
+            --output="artifacts/InfinityPlus-${{ inputs.version }}-split.apks" \
             --ks="$HOME/.android/debug.keystore" \
             --ks-pass=pass:android \
             --ks-key-alias=androiddebugkey \
             --key-pass=pass:android \
-            --mode=universal
           cp app/build/outputs/bundle/release/app-release.aab "artifacts/InfinityPlus-${{ inputs.version }}.aab"
           ls -lh artifacts/
 
@@ -114,7 +113,7 @@ jobs:
           body: |
             ## Infinity+ ${{ inputs.version }} (APKS / AAB)
 
-            - **APKS**: `InfinityPlus-${{ inputs.version }}.apks` (universal, debug 签名, 用 SAI / APKMirror Installer 安装)
+            - **APKS**: `InfinityPlus-${{ inputs.version }}-split.apks` (split 多架构拆分, debug 签名, 用 SAI / APKMirror Installer 安装)
             - **AAB**: `InfinityPlus-${{ inputs.version }}.aab`
             - 源码拉取自 `Docile-Alligator/Infinity-For-Reddit` master
           draft: false
